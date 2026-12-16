@@ -1,0 +1,33 @@
+
+# DFS for Water Jug Problem
+
+def dfs(a, b, visited):
+
+    if a == 2:
+        print("Goal Reached:", (a, b))
+        return True
+
+    if (a, b) in visited:
+        return False
+
+    visited.add((a, b))
+
+    print("Current State:", (a, b))
+
+    next_states = [
+        (4, b),                  # Fill Jug A
+        (a, 3),                  # Fill Jug B
+        (0, b),                  # Empty Jug A
+        (a, 0),                  # Empty Jug B
+        (a-min(a, 3-b), b+min(a, 3-b)),  # A to B
+        (a+min(b, 4-a), b-min(b, 4-a))   # B to A
+    ]
+
+    for x, y in next_states:
+        if dfs(x, y, visited):
+            return True
+
+    return False
+
+
+dfs(0, 0, set())

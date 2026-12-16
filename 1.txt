@@ -1,0 +1,30 @@
+
+# Simple Reflex Agent - Vacuum Cleaner
+
+room = {
+    'A': 'Dirty',
+    'B': 'Dirty'
+}
+
+location = 'A'
+
+while True:
+    print("Location:", location)
+
+    if room[location] == 'Dirty':
+        print("Action: Suck")
+        room[location] = 'Clean'
+
+    elif location == 'A':
+        print("Action: Move Right")
+        location = 'B'
+
+    elif location == 'B':
+        print("Action: Move Left")
+        location = 'A'
+
+    print("Room Status:", room)
+
+    if room['A'] == 'Clean' and room['B'] == 'Clean':
+        print("Both rooms are clean!")
+        break
